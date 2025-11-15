@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Booking Report</title>
+  <link rel="stylesheet" href="style/main.css">
+
+  <!-- Chart.js must load before main.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<!-- Navigation -->
+<ul>
+  <li><a href="index.html">Home</a></li>
+  <li><a href="booking.html">Booking</a></li>
+  <li><a href="admin.html">Admin</a></li>
+  <li><a href="report.html">Report</a></li>
+</ul>
+
+<h1>Booking Report</h1>
+
+<!-- Chart -->
+<canvas id="chart" width="400" height="200"></canvas>
+
+<h2>Users Who Booked Each Route</h2>
+<div id="userList"></div>
+
+<!-- Firebase (MUST load before main.js) -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+<!-- Main Project Script -->
+<script src="js/main.js"></script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    initFirebase();   // initialize firebase
+    loadReport();     // generate chart + list
+  });
+</script>
+
+</body>
+</html>

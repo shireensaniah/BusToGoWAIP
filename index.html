@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Bus Booking System</title>
+  <link rel="stylesheet" href="style/main.css">
+</head>
+<body>
+
+<ul>
+  <li><a href="index.html">Home</a></li>
+  <li><a href="booking.html">Booking</a></li>
+  <li><a href="admin.html">Admin</a></li>
+  <li><a href="report.html">Report</a></li>
+</ul>
+
+<!-- Banner Welcome -->
+<section class="banner">
+  <img src="images/highway.jpeg" alt="Bus Banner">
+  <div class="banner-text">
+    <h1>Welcome to BusToGo Booking System</h1>
+    <p>Book your ride easily and travel safely with us.</p>
+    <a href="booking.html" class="btn">Book Now</a>
+  </div>
+</section>
+
+<div class="image-center">
+  <img src="images/poster.jpeg" alt="Bus Poster">
+</div>
+
+<h1>Available Bus Routes</h1>
+
+<div id="routeList"></div>
+
+<!-- Firebase + Chart.js + main.js -->
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-analytics-compat.js"></script>
+
+<script src="js/main.js"></script>
+<script>
+  // initialize UI
+  document.addEventListener('DOMContentLoaded', () => {
+    initFirebase();      // initialize firebase (config inside main.js)
+    loadRoutes();        // load route list for index page
+  });
+</script>
+
+</body>
+</html>

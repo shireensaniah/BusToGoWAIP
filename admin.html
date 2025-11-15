@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Admin – Create Route</title>
+  <link rel="stylesheet" href="style/main.css">
+</head>
+<body>
+
+<ul>
+  <li><a href="index.html">Home</a></li>
+  <li><a href="booking.html">Booking</a></li>
+  <li><a href="admin.html">Admin</a></li>
+  <li><a href="report.html">Report</a></li>
+</ul>
+
+<h1 class="headingadmin">Admin: Create Bus Route</h1>
+
+<!-- Use the exact IDs main.js expects -->
+<form id="routeForm">
+  <label>Route Title:</label>
+  <input type="text" id="routeTitle" required placeholder="e.g. Kelana Jaya">
+
+  <label>Description:</label>
+  <textarea id="routeDesc" required placeholder="Short description"></textarea>
+
+  <label>Time Slots (comma separated):</label>
+  <input type="text" id="routeTimes" placeholder="e.g. 8AM, 10AM, 4PM">
+
+  <label>Maximum Seats:</label>
+  <input type="number" id="routeSeats" value="40" min="1">
+
+  <div style="margin-top:12px;">
+    <!-- calls saveRoute() from js/main.js -->
+    <button type="button" onclick="saveRoute()">Save Route</button>
+  </div>
+</form>
+
+<h2 style="text-align:center;margin-top:24px;">Existing Routes</h2>
+<div id="routeList"></div>
+
+<!-- Firebase compat libs (must load before main.js) -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-analytics-compat.js"></script>
+
+<!-- Your existing JS (this contains initFirebase, saveRoute, loadRoutes, etc.) -->
+<script src="js/main.js"></script>
+
+<script>
+  // initialize after DOM and after firebase libs + main.js are loaded
+  document.addEventListener('DOMContentLoaded', () => {
+    try {
+      initFirebase();
+      loadRoutes();       // populate admin route list
+      loadBookingRoutes(); // keep booking dropdown in sync if user opens booking page after admin
+    } catch (e) {
+      console.error("Init error:", e);
+    }
+  });
+</script>
+
+</body>
+</html>
+
+

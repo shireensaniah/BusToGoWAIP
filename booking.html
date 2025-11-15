@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Book Ticket</title>
+  <link rel="stylesheet" href="style/main.css">
+</head>
+<body>
+
+<!-- Navigation -->
+<ul>
+  <li><a href="index.html">Home</a></li>
+  <li><a href="booking.html">Booking</a></li>
+  <li><a href="admin.html">Admin</a></li>
+  <li><a href="report.html">Report</a></li>
+</ul>
+
+<h1 class="headingbooking">Book a Bus Ticket</h1>
+
+<!-- Booking Form -->
+<form id="bookingForm">
+  <label>Enter Your Name:</label>
+  <input type="text" id="username" required>
+
+  <label>Select Route:</label>
+  <select id="bookingRoute"></select>
+
+  <label>Select Time:</label>
+  <select id="bookingTime"></select>
+
+  <button type="button" onclick="bookTicket()">Book Ticket</button>
+</form>
+
+<!-- Firebase Libraries (must load first) -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+<!-- Main JS -->
+<script src="js/main.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+    initFirebase();
+    await loadBookingRoutes();
+
+    document.getElementById("bookingRoute")
+      .addEventListener("change", loadTimes);
+  });
+</script>
+
+</body>
+</html>

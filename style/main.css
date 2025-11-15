@@ -1,0 +1,215 @@
+/* GLOBAL */
+body {
+  font-family: "Times New Roman", serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f7f3ed; /* nude/cream */
+  color: #2e2b28; /* dark warm brown */
+}
+
+/* NAVIGATION */
+ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  background-color: #6b4f3f; /* rich warm brown */
+  overflow: hidden;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+}
+
+ul li {
+  float: left;
+}
+
+ul li a {
+  display: block;
+  padding: 14px 18px;
+  color: #f2eee9; /* soft nude text */
+  text-decoration: none;
+  font-weight: bold;
+}
+
+ul li a:hover {
+  background-color: #8b6e5d; /* lighter brown */
+}
+
+/* HERO BANNER */
+.banner {
+  position: relative;
+  width: 100%;
+  height: 85vh;
+}
+
+.banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(60%);
+}
+
+.banner-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: antiquewhite;
+}
+
+.banner-text h1 {
+  font-size: 3rem;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+  color:sandybrown;
+}
+
+.banner-text p {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+}
+
+.btn {
+  background-color: #3f5e3e; /* olive green */
+  padding: 12px 28px;
+  color: white;
+  text-decoration: none;
+  border-radius: 30px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background-color: #2e462d; /* deeper forest green */
+  transform: scale(1.05);
+}
+
+/* CENTER IMAGE */
+.image-center {
+  display: flex;
+  justify-content: center;
+  margin: 40px 0;
+}
+
+.image-center img {
+  max-width: 60%;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+}
+
+/* HEADINGS */
+h1, h2 {
+  text-align: center;
+  color: #4b3d34; /* dark brown */
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+/* ROUTE CARDS */
+#routeList div {
+  background: #ede3d7; /* soft nude/beige */
+  padding: 16px;
+  border-radius: 12px;
+  margin: 14px auto;
+  max-width: 700px;
+  border-left: 6px solid #8f705d; /* warm brown accent */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+/* FORMS */
+form, #routeForm, #bookingForm {
+  background-color: #f0e7db; /* nude paper tone */
+  padding: 30px;
+  border-radius: 12px;
+  max-width: 500px;
+  margin: 30px auto;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+
+label {
+  font-weight: bold;
+  margin-top: 10px;
+  color: #3d342e;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+  border: 1px solid #9c8777;
+  border-radius: 8px;
+  background-color: #faf7f3;
+  font-family: "Times New Roman", serif;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: #6b8e6b; /* muted green */
+  box-shadow: 0 0 5px rgba(90,120,90,0.4);
+}
+
+/* BUTTONS */
+button {
+  background-color: #3f5e3e; /* olive/forest green */
+  padding: 12px;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 10px;
+  margin-top: 18px;
+  font-weight: bold;
+  font-family: "Times New Roman", serif;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #2e462d;
+}
+
+/* REPORT PAGE LIST */
+#userList {
+  max-width: 700px;
+  margin: 20px auto;
+  background-color: #efe5d8; /* nude beige */
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+}
+
+#userList h3 {
+  color: #4b3d34;
+  font-size: 18px;
+}
+
+#userList ul {
+  background-color: #dfd1c2;
+  padding: 12px 18px;
+  border-radius: 8px;
+}
+
+#userList li {
+  margin: 4px 0;
+}
+
+/* HEADINGS ADMIN + BOOKING */
+.headingbooking,
+.headingadmin {
+  font-size: 28px;
+  color: #4b3d34;
+  margin-top: 20px;
+  text-align: center;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  form {
+    padding: 18px;
+    margin: 14px;
+  }
+
+  .image-center img {
+    max-width: 90%;
+  }
+
+  .banner-text h1 {
+    font-size: 2rem;
+  }
+}
+
